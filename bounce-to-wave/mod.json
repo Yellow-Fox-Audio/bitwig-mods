@@ -3,9 +3,9 @@
   "mod": {
     "id": "bounce-to-wave",
     "name": "Arranger: Bounce to Wave",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "author": "Yellow Fox",
-    "description": "Right-click arranger clips or a time selection on one or more tracks > Bounce to Wave: renders every track in the selection and sums them into one WAV file in the project's bounce folder.",
+    "description": "Right-click arranger clips or a time selection on one or more tracks (MIDI and audio mixed) > Bounce to Wave: renders every track (a selected group as a whole) pre-FX, pre-fader or post-fader, sums them into one WAV in the project's bounce folder and puts it on a new audio track under the selection.",
     "area": "Arranger",
     "documentation": "readme"
   },
