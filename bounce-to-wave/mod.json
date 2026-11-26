@@ -1,0 +1,71 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "bounce-to-wave",
+    "name": "Arranger: Bounce to Wave",
+    "version": "0.3.0",
+    "author": "Yellow Fox",
+    "description": "Right-click arranger clips or a time selection on one or more tracks > Bounce to Wave: renders every track in the selection and sums them into one WAV file in the project's bounce folder.",
+    "area": "Arranger",
+    "documentation": "readme"
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "requires": [
+    {
+      "id": "action-menu-composition-framework",
+      "min_version": "0.8.0-dev.1"
+    },
+    {
+      "id": "preferences-composition-framework",
+      "min_version": "1.0.0"
+    }
+  ],
+  "resources": {
+    "readme": {
+      "kind": "file",
+      "path": "README.md",
+      "media_type": "text/markdown"
+    },
+    "bounce_icon": {
+      "kind": "bitwig",
+      "path": "icons/action/bounce.svg"
+    }
+  },
+  "registrations": [
+    {
+      "id": "actions",
+      "consumer": "action-menu-composition-framework",
+      "descriptor": "actions.properties",
+      "jar": "helper.jar"
+    },
+    {
+      "id": "preferences",
+      "consumer": "preferences-composition-framework",
+      "descriptor": "preferences.properties",
+      "jar": "helper.jar"
+    }
+  ],
+  "targets": {
+    "Arq.init": {
+      "kind": "method",
+      "owner": "Arq",
+      "name": "<init>",
+      "descriptor": "(Lcom/bitwig/flt/document/core/master/CmH;)V"
+    },
+    "Arq.beI": {
+      "kind": "method",
+      "owner": "Arq",
+      "name": "beI",
+      "descriptor": "(ZLjava/lang/String;)V"
+    }
+  },
+  "hooks": [],
+  "opens": [
+    "Arq.beI",
+    "Arq.init"
+  ]
+}

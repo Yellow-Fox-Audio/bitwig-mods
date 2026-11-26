@@ -1,0 +1,249 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "tape-stop",
+    "name": "Arranger: Tape Stop & Start",
+    "version": "0.5.2",
+    "author": "Yellow Fox",
+    "description": "Cmd + drag a clip fade handle, or right-click a time selection > Tape Stop or Tape Start: renders it pre-FX and slows it down to a standstill (or speeds it up from one), pitch and time together like a tape machine, with a volume fade.",
+    "area": "Arranger",
+    "documentation": "readme"
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "requires": [
+    {
+      "id": "action-menu-composition-framework",
+      "min_version": "0.8.0-dev.1"
+    },
+    {
+      "id": "preferences-composition-framework",
+      "min_version": "1.0.0"
+    }
+  ],
+  "resources": {
+    "readme": {
+      "kind": "file",
+      "path": "README.md",
+      "media_type": "text/markdown"
+    }
+  },
+  "registrations": [
+    {
+      "id": "actions",
+      "consumer": "action-menu-composition-framework",
+      "descriptor": "actions.properties",
+      "jar": "helper.jar"
+    },
+    {
+      "id": "preferences",
+      "consumer": "preferences-composition-framework",
+      "descriptor": "preferences.properties",
+      "jar": "helper.jar"
+    }
+  ],
+  "targets": {
+    "com.bitwig.flt.widget.core.timeline.KSR.byf": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/widget/core/timeline/KSR",
+      "name": "byf",
+      "descriptor": "(Leqx;Lcom/bitwig/base/geom/DoublePoint;Leqw;DDLcom/bitwig/graphics/ijY;Lcom/bitwig/base/geom/uXa;)Ldtt;"
+    },
+    "com.bitwig.flt.widget.core.timeline.interaction.AbstractClipFadeDragAction": {
+      "kind": "class",
+      "class": "com/bitwig/flt/widget/core/timeline/interaction/AbstractClipFadeDragAction"
+    },
+    "com.bitwig.flt.widget.core.timeline.interaction.JHy.wantsToPaint": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/widget/core/timeline/interaction/JHy",
+      "name": "wantsToPaint",
+      "descriptor": "()Z"
+    },
+    "com.bitwig.flt.widget.core.timeline.interaction.JHy.paint": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/widget/core/timeline/interaction/JHy",
+      "name": "paint",
+      "descriptor": "(Lcom/bitwig/graphics/ijY;Z)V"
+    },
+    "com.bitwig.flt.widget.core.timeline.interaction.JHy.collectDragModifierToggles": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/widget/core/timeline/interaction/JHy",
+      "name": "collectDragModifierToggles",
+      "descriptor": "(LdsD;)V"
+    },
+    "com.bitwig.flt.widget.core.timeline.interaction.AbstractFadeDragAction.beginEventEditing": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/widget/core/timeline/interaction/AbstractFadeDragAction",
+      "name": "beginEventEditing",
+      "descriptor": "(LdLi;Ljava/lang/Object;Ljava/util/List;)V"
+    },
+    "com.bitwig.flt.widget.core.timeline.interaction.AbstractEventTimeDragAction.updateEditEvents": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/widget/core/timeline/interaction/AbstractEventTimeDragAction",
+      "name": "updateEditEvents",
+      "descriptor": "(LdLk;)V"
+    },
+    "com.bitwig.flt.widget.core.timeline.interaction.AbstractFadeDragAction.finishEventEditing": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/widget/core/timeline/interaction/AbstractFadeDragAction",
+      "name": "finishEventEditing",
+      "descriptor": "()V"
+    },
+    "com.bitwig.flt.widget.core.timeline.interaction.AbstractFadeDragAction.adjustFadeTime": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/widget/core/timeline/interaction/AbstractFadeDragAction",
+      "name": "adjustFadeTime",
+      "descriptor": "(LWSI;Ljava/util/List;Ljava/lang/Object;D)V"
+    },
+    "com.bitwig.flt.widget.core.timeline.interaction.AbstractFadeDragAction.mReferenceEvent": {
+      "kind": "field",
+      "owner": "com/bitwig/flt/widget/core/timeline/interaction/AbstractFadeDragAction",
+      "name": "mReferenceEvent",
+      "descriptor": "Ljava/lang/Object;"
+    },
+    "com.bitwig.flt.widget.core.timeline.interaction.AbstractFadeDragAction.mTimeDelta": {
+      "kind": "field",
+      "owner": "com/bitwig/flt/widget/core/timeline/interaction/AbstractFadeDragAction",
+      "name": "mTimeDelta",
+      "descriptor": "D"
+    },
+    "Arq.init": {
+      "kind": "method",
+      "owner": "Arq",
+      "name": "<init>",
+      "descriptor": "(Lcom/bitwig/flt/document/core/master/CmH;)V"
+    },
+    "Arq.beI": {
+      "kind": "method",
+      "owner": "Arq",
+      "name": "beI",
+      "descriptor": "(ZLjava/lang/String;)V"
+    }
+  },
+  "hooks": [
+    {
+      "id": "fade-handles-rect",
+      "target": "com.bitwig.flt.widget.core.timeline.KSR.byf",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "fadeHandlesRect",
+        "descriptor": "(Lcom/bitwig/flt/widget/core/timeline/KSR;Lcom/bitwig/base/geom/uXa;)V",
+        "args": [
+          "this",
+          "arg9"
+        ]
+      }
+    },
+    {
+      "id": "fade-wants-paint",
+      "target": "com.bitwig.flt.widget.core.timeline.interaction.AbstractClipFadeDragAction",
+      "transform": "ADD_METHOD",
+      "method": {
+        "from_target": "com.bitwig.flt.widget.core.timeline.interaction.JHy.wantsToPaint"
+      },
+      "body": {
+        "template": "CALL_STATIC_ONLY"
+      },
+      "bridge": {
+        "method": "fadeWantsPaint",
+        "descriptor": "(Lcom/bitwig/flt/widget/core/timeline/interaction/AbstractClipFadeDragAction;)Z",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "fade-paint",
+      "target": "com.bitwig.flt.widget.core.timeline.interaction.AbstractClipFadeDragAction",
+      "transform": "ADD_METHOD",
+      "method": {
+        "from_target": "com.bitwig.flt.widget.core.timeline.interaction.JHy.paint"
+      },
+      "body": {
+        "template": "CALL_SUPER_THEN_STATIC"
+      },
+      "bridge": {
+        "method": "fadePaint",
+        "descriptor": "(Lcom/bitwig/flt/widget/core/timeline/interaction/AbstractClipFadeDragAction;Lcom/bitwig/graphics/ijY;)V",
+        "args": [
+          "this",
+          "arg1"
+        ]
+      }
+    },
+    {
+      "id": "fade-hints",
+      "target": "com.bitwig.flt.widget.core.timeline.interaction.AbstractClipFadeDragAction",
+      "transform": "ADD_METHOD",
+      "method": {
+        "from_target": "com.bitwig.flt.widget.core.timeline.interaction.JHy.collectDragModifierToggles"
+      },
+      "body": {
+        "template": "CALL_SUPER_THEN_STATIC"
+      },
+      "bridge": {
+        "method": "fadeHints",
+        "descriptor": "(Lcom/bitwig/flt/widget/core/timeline/interaction/AbstractClipFadeDragAction;LdsD;)V",
+        "args": [
+          "this",
+          "arg1"
+        ]
+      }
+    },
+    {
+      "id": "fade-drag-begin",
+      "target": "com.bitwig.flt.widget.core.timeline.interaction.AbstractFadeDragAction.beginEventEditing",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "fadeDragBegin",
+        "descriptor": "(Lcom/bitwig/flt/widget/core/timeline/interaction/AbstractFadeDragAction;LdLi;Ljava/lang/Object;)V",
+        "args": [
+          "this",
+          "arg1",
+          "arg2"
+        ]
+      }
+    },
+    {
+      "id": "drag-move",
+      "target": "com.bitwig.flt.widget.core.timeline.interaction.AbstractEventTimeDragAction.updateEditEvents",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "dragMove",
+        "descriptor": "(LdLk;)V",
+        "args": [
+          "arg1"
+        ]
+      }
+    },
+    {
+      "id": "fade-drag-finish",
+      "target": "com.bitwig.flt.widget.core.timeline.interaction.AbstractFadeDragAction.finishEventEditing",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "com.bitwig.flt.widget.core.timeline.interaction.AbstractFadeDragAction.adjustFadeTime",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "fadeDragFinish",
+        "descriptor": "(Lcom/bitwig/flt/widget/core/timeline/interaction/AbstractFadeDragAction;LWSI;Ljava/util/List;Ljava/lang/Object;D)V",
+        "args": []
+      }
+    }
+  ],
+  "helper": {
+    "jar": "helper.jar",
+    "class": "io.yellowfox.tapestop.TapeStopHooks"
+  },
+  "opens": [
+    "Arq.beI",
+    "Arq.init",
+    "com.bitwig.flt.widget.core.timeline.interaction.AbstractFadeDragAction.adjustFadeTime",
+    "com.bitwig.flt.widget.core.timeline.interaction.AbstractFadeDragAction.mReferenceEvent",
+    "com.bitwig.flt.widget.core.timeline.interaction.AbstractFadeDragAction.mTimeDelta"
+  ]
+}
